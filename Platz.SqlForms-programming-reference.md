@@ -117,15 +117,21 @@ FormEntityTypeBuilder is used for defining particular properties in the Entity.
 public virtual FieldBuilder<TProperty> Property<TProperty>([NotNullAttribute] Expression<Func<TEntity, TProperty>> propertyExpression)
 ```
 
-This method is used to specify an entity property that is being defined, and it is used in the lambda expression:
+This method is used to specify an entity property that is being defined.
+
+It accepts a lambda expression parameter, specifying a property in the entity (p => p.DepartmentId).
+
+This method is used in the entity lambda expression (e =>):
 
 ```C#
+            builder.Entity<Department>(
             // lambda expression
             e =>
             {
                 e.Property(p => p.DepartmentId).IsFilter().IsUnique();
             })
 ```
+Thus `DepartmentId` property is specified in `Department` entity.
 
 The returned value is `FieldBuilder<TProperty>` that allows adding a field attribute chain.
 
@@ -155,8 +161,39 @@ It doesn't return value and should be used like that:
         }
 ```
 
+## FieldBuilder< TProperty >
 
+#### Namespace: 
 
+`using Platz.SqlForms;`
+
+#### Declaration: 
+
+Base class:
+```C#
+public class FieldBuilder
+```
+and the template class:
+
+```C#
+public class FieldBuilder<TProperty> : FieldBuilder
+```
+
+`FieldBuilder<TProperty>` class lets specifying a chain of simple attributes that programmer adds to the entity property to define the property behaviour in the Dynamic Form.
+
+The simple attributes added as a chain of methods, that is possible because all them returns `FieldBuilder<TProperty>`. The available methods are:
+
+| Method | Declaration | Description |
+|--|--|--|
+| IsRequired | `IsRequired(bool required = true)` | marks property that required validation rule will be checked |
+| IsHidden | `IsHidden(bool hidden = true)` | marks property that it should not be shown in the dynamic form |
+| IsReadOnly | `IsReadOnly(bool readOnly = true)` | marks property that it is not editable |
+| IsFilter | `IsFilter(bool filter = true)` | marks property that it can be used by filtering values by ID and prepopulated from Master record |
+| IsUnique | `IsUnique(bool unique = true)` | marks property that unique validation rule will be checked |
+| Label | `Label(string label)` | specifies label or column name for the property |
+| Format | `Format(string format)` | specifies string format, very useful for DateTime |
+| Control | `Control(Type controlType)` | specifies Dynamic Form UI component that should be used in the dynamic form |
+| ControlReadOnly | `ControlReadOnly(Type controlType)` | specifies Dynamic Form UI component that should be used in the dynamic form in ReadOnly mode |
 
 
 
