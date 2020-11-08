@@ -256,13 +256,13 @@ To define Master-Details form the two entities should be defined and one of them
 
 
 
-# Form Definition - related programming objects
+## Form Definition - related programming objects
 
-## IModelDefinitionForm
+### IModelDefinitionForm
 
 A public interface that defines methods that Dynamic Form should realize. All methods are realized in abstract class `DetailsForm< TContext >` that should be used as a base class for all Dynamic Form definitions. Interface `IModelDefinitionForm` is not supposed to be used directly. 
 
-##  DropdownFieldBuilder< TEntity >
+### DropdownFieldBuilder< TEntity >
 
 Embedded to `FieldBuilder<TProperty>` class it helps to define dropdown UI control for the property, accepting Entity Framework entity and Id and Name entity properties.
 
