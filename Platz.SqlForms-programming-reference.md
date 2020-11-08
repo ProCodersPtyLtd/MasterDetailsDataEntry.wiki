@@ -264,8 +264,32 @@ A public interface that defines methods that Dynamic Form should realize. All me
 
 ##  DropdownFieldBuilder< TEntity >
 
-Embedded to `` class that helps to define dropdown UI control for the property, accepting Entity Framework entity and Id and Name entity properties.
+Embedded to `FieldBuilder<TProperty>` class it helps to define dropdown UI control for the property, accepting Entity Framework entity and Id and Name entity properties.
 
 
 
 # Razor components
+
+## FormDetailsComponent
+
+### Parameters
+
+| Parameter| Declaration | Description |
+|--|--|--|
+| FormType | `public Type FormType { get; set; }` | Type of form definition class |
+| FilterValue | `public int? FilterValue { get; set; }` | Value (if not null) by which framework filters records |
+| ItemButtonClicked | `public EventCallback<ItemButtonClickedArgs> ItemButtonClicked { get; set; }` |  |
+
+
+
+## FormMasterDetailsComponent
+
+### Parameters
+
+| Parameter| Declaration | Description |
+|--|--|--|
+| FormType | `public Type FormType { get; set; }` |  |
+| FilterValue | `public int? FilterValue { get; set; }` |  |
+| ItemButtonClicked | `public EventCallback<ItemButtonClickedArgs> ItemButtonClicked { get; set; }` |  |
+| EditingNow | `public bool EditingNow { get; set; }` | Shows form with empty master record in editing mode |
+
