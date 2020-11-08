@@ -60,7 +60,9 @@ To show the defined Dynamic Form `FormDetailsComponent` razor component should b
 }
 ``` 
 
-When page is opened Platz.SqlForms framework will read data from SQL database and show it as a table:
+When page is opened Platz.SqlForms framework will read data from SQL database and render it as a table:
 
+![DepartmentDetails view](https://github.com/ProCodersPtyLtd/MasterDetailsDataEntry/blob/main/DepartmentDetails.png)
 
+Users will be able to edit, add or delete records using Action buttons. The custom buttons (Details on the picture) are also supported.
 
