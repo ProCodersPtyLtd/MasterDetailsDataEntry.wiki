@@ -278,7 +278,7 @@ Embedded to `FieldBuilder<TProperty>` class it helps to define dropdown UI contr
 |--|--|--|
 | FormType | `public Type FormType { get; set; }` | Type of form definition class |
 | FilterValue | `public int? FilterValue { get; set; }` | Value (if not null) by which framework filters records |
-| ItemButtonClicked | `public EventCallback<ItemButtonClickedArgs> ItemButtonClicked { get; set; }` |  |
+| ItemButtonClicked | `public EventCallback<ItemButtonClickedArgs> ItemButtonClicked { get; set; }` | Event that fired when User clicks a custom button |
 
 
 
@@ -288,8 +288,8 @@ Embedded to `FieldBuilder<TProperty>` class it helps to define dropdown UI contr
 
 | Parameter| Declaration | Description |
 |--|--|--|
-| FormType | `public Type FormType { get; set; }` |  |
-| FilterValue | `public int? FilterValue { get; set; }` |  |
-| ItemButtonClicked | `public EventCallback<ItemButtonClickedArgs> ItemButtonClicked { get; set; }` |  |
+| FormType | `public Type FormType { get; set; }` | Type of form definition class |
+| FilterValue | `public int? FilterValue { get; set; }` | Value (if not null) by which framework filters records |
+| ItemButtonClicked | `public EventCallback<ItemButtonClickedArgs> ItemButtonClicked { get; set; }` | Event that fired when User clicks a custom button |
 | EditingNow | `public bool EditingNow { get; set; }` | Shows form with empty master record in editing mode |
 
