@@ -59,6 +59,8 @@ This method should be implemented in the Dynamic Form class that is inherited fr
 public class FormBuilder
 ```
 
+FormBuilder class is used to organize the fluent flow definition of a Dynamic Form.
+
 ### Entity< TEntity > - method
 
 ```C#
@@ -106,6 +108,8 @@ This method is supposed to be used only after `Entity<TEntity>` method in one ch
 ```C#
 public class FormEntityTypeBuilder<TEntity> : FormEntityTypeBuilder where TEntity : class
 ```
+
+FormEntityTypeBuilder is used for defining particular properties in the Entity.
 
 ### Property< TProperty > - method
 
