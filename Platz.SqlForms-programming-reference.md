@@ -195,6 +195,31 @@ The simple attributes added as a chain of methods, that is possible because all 
 | Control | `Control(Type controlType)` | specifies Dynamic Form UI component that should be used in the dynamic form |
 | ControlReadOnly | `ControlReadOnly(Type controlType)` | specifies Dynamic Form UI component that should be used in the dynamic form in ReadOnly mode |
 
+The simple attributes are used in the definition chain:
+
+```C#
+e.Property(p => p.DepartmentId).IsFilter().IsUnique().IsRequired().Label("Id").Format("d");
+```
+
+### Dropdown< TEntity > - method
+
+```C#
+public virtual DropdownFieldBuilder<TEntity> Dropdown<TEntity>()
+```
+This method allows defining a selector UI behavior (a dropdown control) when the User should choose a value from a list. It accepts the `TEntity` template parameter that is Entity Framework entity that linked to SQL table containing all values that should be shown in the list for selection.
+
+It returns `DropdownFieldBuilder<TEntity>` embedded class with a single method `Set` that allows specifying `TEntity` properties for Id and Name to render in the dropdown control, see example below:
+
+```C#
+e.Property(p => p.Administrator).Dropdown<Person>().Set(c => c.PersonId, c => c.FullName).IsRequired();
+```
+
+These methods `Dropdown` and `Set` should be always used together, and after them, the chain of simple attributes can follow.
+
+
+
+
+
 
 
 # Form Definition - related programming objects
