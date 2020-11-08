@@ -67,7 +67,7 @@ FormBuilder class is used to organize the fluent flow definition of a Dynamic Fo
 public virtual FormBuilder Entity<TEntity>([NotNullAttribute] Action<FormEntityTypeBuilder<TEntity>> buildAction) where TEntity : class
 ```
 
-This method should be used to supply the Entity Framework entity and its property definitions. The method accepts `TEntity` template parameter. The method accepts `buildAction` parameter (not null). It is supposed to be a lambda expression (see example).
+This method should be used to supply the Entity Framework entity and its property definitions. The method accepts the `TEntity` template parameter. The method accepts `buildAction` parameter (not null). It is supposed to be a lambda expression (see example).
 
 The return type is `FormBuilder`, and you can add execution of other `FormBuilder` methods to the chain, for example:
 
@@ -92,7 +92,7 @@ public virtual FormBuilder IsMaster()
 
 This method tells Platz.SqlForms framework that the last defined entity is a Master entity, the framework will recognize it as Master when rendering `FormMasterDetailsComponent` razor control. 
 
-This method is supposed to be used only after `Entity<TEntity>` method in one chain, see the example above.
+This method is supposed to be used only after the `Entity<TEntity>` method in one chain, see the example above.
 
 
 
@@ -179,9 +179,9 @@ and the template class:
 public class FieldBuilder<TProperty> : FieldBuilder
 ```
 
-`FieldBuilder<TProperty>` class lets specifying a chain of simple attributes that programmer adds to the entity property to define the property behaviour in the Dynamic Form.
+`FieldBuilder<TProperty>` class lets specifying a chain of simple attributes that programmer adds to the entity property to define the property behavior in the Dynamic Form.
 
-The simple attributes added as a chain of methods, that is possible because all them returns `FieldBuilder<TProperty>`. The available methods are:
+The simple attributes added as a chain of methods, that is possible because all of them return `FieldBuilder<TProperty>`. The available methods are:
 
 | Method | Declaration | Description |
 |--|--|--|
@@ -206,7 +206,7 @@ e.Property(p => p.DepartmentId).IsFilter().IsUnique().IsRequired().Label("Id").F
 ```C#
 public virtual DropdownFieldBuilder<TEntity> Dropdown<TEntity>()
 ```
-This method allows defining a selector UI behavior (a dropdown control) when the User should choose a value from a list. It accepts the `TEntity` template parameter that is Entity Framework entity that linked to SQL table containing all values that should be shown in the list for selection.
+This method allows defining a selector UI behavior (a dropdown control) when the User should choose a value from a list. It accepts the `TEntity` template parameter that is Entity Framework entity that linked to a SQL table containing all values that should be shown in the list for selection.
 
 It returns `DropdownFieldBuilder<TEntity>` embedded class with a single method `Set` that allows specifying `TEntity` properties for Id and Name to render in the dropdown control, see example below:
 
@@ -216,9 +216,43 @@ e.Property(p => p.Administrator).Dropdown<Person>().Set(c => c.PersonId, c => c.
 
 These methods `Dropdown` and `Set` should be always used together, and after them, the chain of simple attributes can follow.
 
+## Form definition examples
 
+### Master-Details form
 
+To define Master-Details form the two entities should be defined and one of them must be marked as Master:
 
+```C#
+    public class DepartmentCourseForm : DetailsForm<SchoolContext>
+    {
+        protected override void Define(FormBuilder builder)
+        {
+            builder.Entity<Department>(e =>
+            {
+                e.Property(p => p.DepartmentId).IsFilter().IsUnique();
+
+                e.Property(p => p.Name).IsRequired();
+
+                e.Property(p => p.StartDate).IsRequired();
+
+                e.Property(p => p.Budget).IsRequired();
+
+                e.Property(p => p.Administrator).Dropdown<Person>().Set(c => c.PersonId, c => c.FullName).IsRequired();
+            }).IsMaster();
+
+            builder.Entity<Course>(e =>
+            {
+                e.Property(p => p.DepartmentId).IsFilter();
+
+                e.Property(p => p.CourseId).IsRequired().IsUnique();
+
+                e.Property(p => p.Title).IsRequired();
+
+                e.Property(p => p.Credits).IsRequired();
+            });
+        }
+    }
+```
 
 
 
@@ -227,6 +261,11 @@ These methods `Dropdown` and `Set` should be always used together, and after the
 ## IModelDefinitionForm
 
 A public interface that defines methods that Dynamic Form should realize. All methods are realized in abstract class `DetailsForm< TContext >` that should be used as a base class for all Dynamic Form definitions. Interface `IModelDefinitionForm` is not supposed to be used directly. 
+
+##  DropdownFieldBuilder< TEntity >
+
+Embedded to `` class that helps to define dropdown UI control for the property, accepting Entity Framework entity and Id and Name entity properties.
+
 
 
 # Razor components
