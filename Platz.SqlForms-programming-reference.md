@@ -117,6 +117,45 @@ FormEntityTypeBuilder is used for defining particular properties in the Entity.
 public virtual FieldBuilder<TProperty> Property<TProperty>([NotNullAttribute] Expression<Func<TEntity, TProperty>> propertyExpression)
 ```
 
+This method is used to specify an entity property that is being defined, and it is used in the lambda expression:
+
+```C#
+            // lambda expression
+            e =>
+            {
+                e.Property(p => p.DepartmentId).IsFilter().IsUnique();
+            })
+```
+
+The returned value is `FieldBuilder<TProperty>` that allows adding a field attribute chain.
+
+### Button - method
+
+```C#
+public virtual void Button(string buttonText, string hint = null)
+```
+
+This method lets adding a custom button to the Entity is being defined. The custom button will be rendered in the Action buttons section on the right of the dynamic table.
+
+This method accepts two `string `parameters: buttonText and hint. The second parameter is optional,
+
+
+It doesn't return value and should be used like that:
+
+```C#
+        protected override void Define(FormBuilder builder)
+        {
+            builder.Entity<Department>(
+            // lambda expression
+            e =>
+            {
+                ...
+                e.Button("Details", "Details...");
+            })
+            // another method in the chain
+            .IsMaster();
+        }
+```
 
 
 
