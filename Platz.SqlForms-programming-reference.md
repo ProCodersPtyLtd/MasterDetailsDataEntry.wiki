@@ -151,9 +151,7 @@ It doesn't return value and should be used like that:
             {
                 ...
                 e.Button("Details", "Details...");
-            })
-            // another method in the chain
-            .IsMaster();
+            });
         }
 ```
 
