@@ -13,7 +13,6 @@ The next step is to add Entity Framework Core database Model (entities and datab
 Having Blazor application and database Model entities you define Dynamic Forms in C# class and show them on Blazor pages using Platz.SqlForms razor components.
 
 To define a Dynamic Form the fluent notation is used - it is the same approach as in Entity Framework Core. This example shows typical Dynamic Form definition:
-
 `
 using MasterDetailsDataEntry.Demo.Database.School;
 using System;
@@ -44,9 +43,8 @@ namespace MasterDetailsDataEntry.Demo.MyForms
             });
         }
     }
-}
+}`
 
-`
 
 
 
