@@ -6,4 +6,4 @@ https://github.com/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Platz.SqlForms-Fl
 
 Inline Edit documentation
 
-https://github.com/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/9.-Platz.SqlForms-Inline-Edit-programming-reference
+https://github.com/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Platz.SqlForms-Inline-Edit-programming-reference
