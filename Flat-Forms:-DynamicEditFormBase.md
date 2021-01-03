@@ -58,5 +58,5 @@ DynamicEditFormBase accepts `T` template parameter, it should be a class that ba
 
 This class is only extension of `FormBuilder` and currently doesn't provide any additional functionality
 
-### Main Page: [Platz.SqlForms Flat Forms programming reference](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/1.-Platz.SqlForms-Flat-Forms-programming-reference)
+### Main Page: [Platz.SqlForms Flat Forms programming reference](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Platz.SqlForms-Flat-Forms-programming-reference)
 ### Next Page: [FormBuilder](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Flat-Forms:-FormBuilder)
