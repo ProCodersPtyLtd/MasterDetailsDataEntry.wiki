@@ -4,7 +4,7 @@
 
 | Parameter| Type | Description |
 |--|--|--|
-| TForm | Type | Type of form definition class |
+| TForm | Type | Type of form definition class based on `DynamicEditFormBase<T>` |
 | Id | int | Primary Key value of showing entity |
 | ServiceParameters | object[] | List of parameters supplied to Filter Keys |
 | ReadOnly| bool | All input controls read-only |
@@ -46,6 +46,30 @@ Example 2:
 
 ```
 
+## FormDataServiceListComponent
+
+| Parameter| Type | Description |
+|--|--|--|
+| TForm | Type | Type of form definition class based on `DataServiceBase<T>` |
+| Id | int | Primary Key value of showing entity |
+| ServiceParameters | object[] | List of parameters supplied to Filter Keys |
+| ItemButtonClicked| `EventCallback<ItemButtonClickedArgs>` | Event, fired when Context Menu Button is clicked |
+| ButtonClicked | `EventCallback<ButtonClickedArgs>` | Event, fired when custom Dialog Button is clicked |
+
+Example 1:
+
+```Razor
+@page "/EnrollmentList/{StudentId:int}"
+
+<h1>Student Enrollments</h1>
+
+<FormDataServiceListComponent TForm="EnrollmentListForm" ServiceParameters="@(new object[] { StudentId })"/>
+
+@code {
+    [Parameter]
+    public int StudentId { get; set; }
+}
+```
 
 
 # Inline Editing Components
