@@ -100,6 +100,25 @@ It returns `FormEntityTypeBuilder<TEntity>`, so many definitions can be chained 
 e.DialogButton(ButtonActionTypes.Cancel).DialogButton(ButtonActionTypes.Validate).DialogButton(ButtonActionTypes.Submit);
 ```
 
+### DialogButtonNavigation - method
+
+```C#
+public virtual FormEntityTypeBuilder<TEntity> DialogButtonNavigation(string actionLinkText, params ButtonActionTypes[] actions)
+```
+
+Allows to specify one Action Link for a group of Dialog Buttons
+
+This method accepts parameters:
+* `string actionLinkText` - navigation link with format parameters, for example: `"CustomerAddrEdit/{0}/{1}"`, where Parameter `{0}` is always PrimaryKey, parameters `{1}` and above - Filter Keys
+* `params ButtonActionTypes[] actions` - a list of action types from ButtonActionTypes enum (Submit, Add, Delete, Cancel, Close, Validate, Custom) 
+
+It returns `FormEntityTypeBuilder<TEntity>`, so many definitions can be chained in one line
+
+```C#
+e.DialogButtonNavigation("CustAddrList/{1}", ButtonActionTypes.Delete, ButtonActionTypes.Cancel);
+e.DialogButtonNavigation("CustAddrEditSuccess/{1}", ButtonActionTypes.Submit);
+```
+
 ### InlineButton - method (Inline Editing only)
 
 ```C#
@@ -191,7 +210,7 @@ The simple attributes are used in the definition chain:
 e.Property(p => p.DepartmentId).IsFilter().IsUnique().IsRequired().Label("Id").Format("d");
 ```
 
-### Dropdown< TEntity > - method
+### `Dropdown<TEntity>` - method
 
 ```C#
 public virtual DropdownFieldBuilder<TEntity> Dropdown<TEntity>()
@@ -205,81 +224,4 @@ e.Property(p => p.Administrator).Dropdown<Person>().Set(c => c.PersonId, c => c.
 ```
 
 These methods `Dropdown` and `Set` should be always used together, and after them, the chain of simple attributes can follow.
-
-## Form definition examples
-
-### Master-Details form
-
-To define Master-Details form the two entities should be defined and one of them must be marked as Master:
-
-```C#
-    public class DepartmentCourseForm : DetailsForm<SchoolContext>
-    {
-        protected override void Define(FormBuilder builder)
-        {
-            builder.Entity<Department>(e =>
-            {
-                e.Property(p => p.DepartmentId).IsFilter().IsUnique();
-
-                e.Property(p => p.Name).IsRequired();
-
-                e.Property(p => p.StartDate).IsRequired();
-
-                e.Property(p => p.Budget).IsRequired();
-
-                e.Property(p => p.Administrator).Dropdown<Person>().Set(c => c.PersonId, c => c.FullName).IsRequired();
-            }).IsMaster();
-
-            builder.Entity<Course>(e =>
-            {
-                e.Property(p => p.DepartmentId).IsFilter();
-
-                e.Property(p => p.CourseId).IsRequired().IsUnique();
-
-                e.Property(p => p.Title).IsRequired();
-
-                e.Property(p => p.Credits).IsRequired();
-            });
-        }
-    }
-```
-
-
-
-## Form Definition - related programming objects
-
-### IModelDefinitionForm
-
-A public interface that defines methods that Dynamic Form should realize. All methods are realized in abstract class `DetailsForm< TContext >` that should be used as a base class for all Dynamic Form definitions. Interface `IModelDefinitionForm` is not supposed to be used directly. 
-
-### DropdownFieldBuilder< TEntity >
-
-Embedded to `FieldBuilder<TProperty>` class it helps to define dropdown UI control for the property, accepting Entity Framework entity and Id and Name entity properties.
-
-
-
-# Razor components
-
-## FormDetailsComponent
-
-### Parameters
-
-| Parameter| Declaration | Description |
-|--|--|--|
-| FormType | `public Type FormType { get; set; }` | Type of form definition class |
-| FilterValue | `public int? FilterValue { get; set; }` | Value (if not null) by which framework filters records |
-| ItemButtonClicked | `public EventCallback<ItemButtonClickedArgs> ItemButtonClicked { get; set; }` | Event that fired when User clicks a custom button |
-
-
-
-## FormMasterDetailsComponent
-
-### Parameters
-
-| Parameter| Declaration | Description |
-|--|--|--|
-| FormType | `public Type FormType { get; set; }` | Type of form definition class |
-| FilterValue | `public int? FilterValue { get; set; }` | Value (if not null) by which framework filters records |
-| ItemButtonClicked | `public EventCallback<ItemButtonClickedArgs> ItemButtonClicked { get; set; }` | Event that fired when User clicks a custom button |
-| EditingNow | `public bool EditingNow { get; set; }` | Shows form with empty master record in editing mode |
 
