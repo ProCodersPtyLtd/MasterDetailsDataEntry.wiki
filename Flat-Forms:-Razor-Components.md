@@ -37,3 +37,5 @@
 | ItemButtonClicked | `public EventCallback<ItemButtonClickedArgs> ItemButtonClicked { get; set; }` | Event that fired when User clicks a custom button |
 | EditingNow | `public bool EditingNow { get; set; }` | Shows form with empty master record in editing mode |
 
+### Main Page: [Platz.SqlForms Flat Forms programming reference](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Platz.SqlForms-Flat-Forms-programming-reference)
+### Next Page: [Usage and Examples](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Flat-Forms:-Usage-and-Examples)
