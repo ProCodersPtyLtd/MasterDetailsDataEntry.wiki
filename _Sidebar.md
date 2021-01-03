@@ -6,7 +6,7 @@ Content:
 1.2.1 [Form interfaces IDataForm IDynamicEditForm]()<br>
 1.2.2 [DynamicEditFormBase](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Flat-Forms:-DynamicEditFormBase)<br>
 1.2.3 [FormBuilder](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Flat-Forms:-FormBuilder)<br>
-1.2.4 [DataServiceBase]()<br>
+1.2.4 [DataServiceBase](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Flat-Forms:-DataServiceBase)<br>
 1.3 [Razor Components](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Flat-Forms:-Razor-Components)<br>
 1.4 [Usage and Examples](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Flat-Forms:-Usage-and-Examples)<br>
 
