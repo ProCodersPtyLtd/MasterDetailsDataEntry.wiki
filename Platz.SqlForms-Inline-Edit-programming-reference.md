@@ -138,7 +138,7 @@ The returned value is `FieldBuilder<TProperty>` that allows adding a field attri
 ### Button - method
 
 ```C#
-public virtual void Button(string buttonText, string hint = null)
+public virtual void InlineButton(string buttonText, string hint = null)
 ```
 
 This method lets adding a custom button to the Entity is being defined. The custom button will be rendered in the Action buttons section on the right of the dynamic table.
@@ -156,7 +156,7 @@ It doesn't return value and should be used like that:
             e =>
             {
                 ...
-                e.Button("Details", "Details...");
+                e.InlineButton("Details", "Details...");
             });
         }
 ```
@@ -185,6 +185,7 @@ The simple attributes added as a chain of methods, that is possible because all 
 
 | Method | Declaration | Description |
 |--|--|--|
+| IsPrimaryKey | `IsPrimaryKey(bool pk = true)` | marks property as a Primary Key if it cannot be retrieved from Entity Framework |
 | IsRequired | `IsRequired(bool required = true)` | marks property that required validation rule will be checked |
 | IsHidden | `IsHidden(bool hidden = true)` | marks property that it should not be shown in the dynamic form |
 | IsReadOnly | `IsReadOnly(bool readOnly = true)` | marks property that it is not editable |
