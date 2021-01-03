@@ -298,5 +298,5 @@ e.Property(p => p.Administrator).Dropdown<Person>().Set(c => c.PersonId, c => c.
 
 These methods `Dropdown` and `Set` should be always used together, and after them, the chain of simple attributes can follow.
 
-### Main Page: [Platz.SqlForms Flat Forms programming reference](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/1.-Platz.SqlForms-Flat-Forms-programming-reference)
+### Main Page: [Platz.SqlForms Flat Forms programming reference](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Platz.SqlForms-Flat-Forms-programming-reference)
 ### Next Page: [DataServiceBase](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Flat-Forms:-DataServiceBase)
