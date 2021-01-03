@@ -2,7 +2,7 @@ please visit pages:
 
 Flat Forms documentation
 
-https://github.com/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/1.-Platz.SqlForms-Flat-Forms-programming-reference
+https://github.com/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Platz.SqlForms-Flat-Forms-programming-reference
 
 Inline Edit documentation
 
