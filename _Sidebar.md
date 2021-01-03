@@ -6,8 +6,8 @@ Content:
 1.2.1 [Form interfaces IDataForm IDynamicEditForm]()<br>
 1.2.2 [DynamicEditFormBase<TContext>]()<br>
 1.2.3 [DataServiceBase<TContext>]()<br>
-1.3 [Razor Components](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/1.2-Flat-Forms:-Razor-Components)<br>
-1.4 [Usage and Examples](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/1.3-Flat-Forms:-Usage-and-Examples)<br>
+1.3 [Razor Components](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Flat-Forms:-Razor-Components)<br>
+1.4 [Usage and Examples](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Flat-Forms:-Usage-and-Examples)<br>
 
 1. [Inline Edit documentation](https://github.com/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/9.-Platz.SqlForms-Inline-Edit-programming-reference)<br>
 
