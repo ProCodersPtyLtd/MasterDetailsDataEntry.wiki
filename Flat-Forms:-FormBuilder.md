@@ -251,11 +251,36 @@ The simple attributes added as a chain of methods, that is possible because all 
 | Format | `Format(string format)` | specifies string format, very useful for DateTime |
 | Control | `Control(Type controlType)` | specifies Dynamic Form UI component that should be used in the dynamic form |
 | ControlReadOnly | `ControlReadOnly(Type controlType)` | specifies Dynamic Form UI component that should be used in the dynamic form in ReadOnly mode |
+| Rule  | Rule([NotNullAttribute] Func<TEntity, FormRuleResult> method, FormRuleTriggers trigger = FormRuleTriggers.ChangeSubmit)  | allows to provide method to custom validation rule, accepts parameters: method, trigger |
 
 The simple attributes are used in the definition chain:
 
 ```C#
 e.Property(p => p.DepartmentId).IsFilter().IsUnique().IsRequired().Label("Id").Format("d");
+```
+Rule example:
+```C#
+        protected override void Define(DynamicFormBuilder builder)
+        {
+            builder.Entity<Customer>(e =>
+            {
+                ...
+                e.Property(p => p.EmailAddress).Rule(CheckEmail);
+                ...
+            });
+
+        }
+
+        public FormRuleResult CheckEmail(Customer model)
+        {
+            if (model.EmailAddress != null && !model.EmailAddress.Contains("@"))
+            {
+                return new FormRuleResult("Email should contain '@' symbol");
+            }
+
+            return null;
+        }
+
 ```
 
 ### `Dropdown<TEntity>` - method
