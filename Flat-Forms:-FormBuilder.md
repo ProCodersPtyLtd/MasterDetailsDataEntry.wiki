@@ -59,6 +59,49 @@ public class FormEntityTypeBuilder<TEntity> : FormEntityTypeBuilder where TEntit
 
 FormEntityTypeBuilder is used for defining particular properties in the Entity.
 
+### ContextButton - method (List Form only)
+
+```C#
+public virtual FormEntityTypeBuilder<TEntity> ContextButton(string buttonText, string actionLinkText)
+```
+
+Allows to define a context menu for List Forms inherited from DataServiceBase
+
+This method accepts parameters:
+* `string buttonText` - string that is shown in the menu item link 
+* `string actionLinkText` - navigation link with format parameters, for example: `"CustomerAddrEdit/{0}/{1}"`, where Parameter `{0}` is always PrimaryKey, parameters `{1}` and above - Filter Keys
+
+It returns `FormEntityTypeBuilder<TEntity>`, so many definitions can be chained in one line:
+
+```C#
+e.ContextButton("Edit", "EnrollmentEdit/{0}/{1}").ContextButton("Delete", "EnrollmentDelete/{0}/{1}");
+```
+
+### InlineButton - method (Inline Editing only)
+
+```C#
+public virtual void InlineButton(string buttonText, string hint = null)
+```
+
+This method lets adding a custom button to the Entity is being defined. The custom button will be rendered in the Action buttons section on the right of the dynamic table (Inline Editing only).
+
+This method accepts two `string `parameters: buttonText and hint. The second parameter is optional
+
+It doesn't return value and should be used like that:
+
+```C#
+        protected override void Define(FormBuilder builder)
+        {
+            builder.Entity<Department>(
+            // lambda expression
+            e =>
+            {
+                ...
+                e.InlineButton("Details", "Details...");
+            });
+        }
+```
+
 ### `Property<TProperty>` - method
 
 ```C#
@@ -83,31 +126,6 @@ Thus `DepartmentId` property is specified in `Department` entity.
 
 The returned value is `FieldBuilder<TProperty>` that allows adding a field attribute chain.
 
-### InlineButton - method (Inline Editing only)
-
-```C#
-public virtual void InlineButton(string buttonText, string hint = null)
-```
-
-This method lets adding a custom button to the Entity is being defined. The custom button will be rendered in the Action buttons section on the right of the dynamic table (Inline Editing only).
-
-This method accepts two `string `parameters: buttonText and hint. The second parameter is optional,
-
-
-It doesn't return value and should be used like that:
-
-```C#
-        protected override void Define(FormBuilder builder)
-        {
-            builder.Entity<Department>(
-            // lambda expression
-            e =>
-            {
-                ...
-                e.InlineButton("Details", "Details...");
-            });
-        }
-```
 
 ## Class `FieldBuilder<TProperty>`
 
