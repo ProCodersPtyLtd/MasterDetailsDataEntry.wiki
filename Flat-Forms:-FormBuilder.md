@@ -59,6 +59,35 @@ public class FormEntityTypeBuilder<TEntity> : FormEntityTypeBuilder where TEntit
 
 FormEntityTypeBuilder is used for defining particular properties in the Entity.
 
+### AfterSave - method
+
+```C#
+public virtual FormEntityTypeBuilder<TEntity> AfterSave(Action<TEntity, DataOperationArgs> method)
+```
+Allows to provide delegate that will be executed right after successful save operation to the database
+
+```C#
+        protected override void Define(DynamicFormBuilder builder)
+        {
+            builder.Entity<Address>(e =>
+            {
+                ...
+                e.AfterSave(SaveToCustomerAddress);
+            });
+        }
+
+        public void SaveToCustomerAddress(Address model, DataOperationArgs args)
+        {
+            if (args.Operation == DataOperations.Insert)
+            {
+                int customerId = (int)args.Parameters[0];
+                var item = new CustomerAddress { AddressId = model.AddressId, CustomerId = customerId, ModifiedDate = DateTime.Now, AddressType = "Test" };
+                args.DbContext.Add(item);
+                args.DbContext.SaveChanges();
+            }
+        }
+```
+
 ### ContextButton - method (List Form only)
 
 ```C#
@@ -142,6 +171,25 @@ It doesn't return value and should be used like that:
                 e.InlineButton("Details", "Details...");
             });
         }
+```
+### ExcludeAll - method
+
+```C#
+public virtual void ExcludeAll()
+```
+
+Removes all property definitions from Form definition, only properties mentioned explicitly will be included to the Form definition
+
+In the following example only `AddressId` and `CustomerId` properties will be shown on the page
+
+```C#
+            builder.Entity<CustomerAddress>(e =>
+            {
+                e.ExcludeAll();
+                e.Property(p => p.AddressId).IsPrimaryKey();
+                e.Property(p => p.CustomerId).IsFilter().IsReadOnly();
+            });
+
 ```
 
 ### `Property<TProperty>` - method
