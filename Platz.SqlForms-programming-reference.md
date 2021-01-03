@@ -1,3 +1,3 @@
-please see pages 
-1. Platz.SqlForms programming reference
-9. Platz.SqlForms Inline Editing programming reference
+please visit pages 
+https://github.com/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/1.-Platz.SqlForms-programming-reference
+https://github.com/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/9.-Platz.SqlForms-Inline-Edit-programming-reference
