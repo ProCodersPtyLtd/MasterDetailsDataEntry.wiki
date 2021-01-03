@@ -9,8 +9,44 @@
 | ServiceParameters | object[] | List of parameters supplied to Filter Keys |
 | ReadOnly| bool | All input controls read-only |
 | ForDelete| bool | All input controls are read-only and show Delete button |
-| ModelValueChanged| EventCallback<ValueChangedArgs> | Event, fired when Entity property is changed |
-| ButtonClicked | EventCallback<ButtonClickedArgs> | Event, fired when custom Dialog Button is clicked |
+| ModelValueChanged| `EventCallback<ValueChangedArgs>` | Event, fired when Entity property is changed |
+| ButtonClicked | `EventCallback<ButtonClickedArgs>` | Event, fired when custom Dialog Button is clicked |
+
+Example 1:
+
+```Razor
+@page "/EnrollmentEdit/{EnrollmentId:int}/{StudentId:int}"
+
+<h1>Student Enrollment Edit</h1>
+
+<FormDynamicEditComponent TForm="StudentHeaderForm" Id="@StudentId" ReadOnly="true" />
+<FormDynamicEditComponent TForm="EnrollmentEditForm" Id="@EnrollmentId" ServiceParameters="new object[] { StudentId }" />
+
+@code {
+    [Parameter]
+    public int EnrollmentId { get; set; }
+
+    [Parameter]
+    public int StudentId { get; set; }
+}
+```
+
+Example 2:
+```Razor
+@page "/CourseDelete/{CourseId:int}"
+
+<h1>Delete Course</h1>
+
+<FormDynamicEditComponent TForm="CourseEditForm" Id="@CourseId" ForDelete="true" />
+
+@code {
+    [Parameter]
+    public int CourseId { get; set; }
+}
+
+```
+
+
 
 # Inline Editing Components
 
@@ -23,7 +59,6 @@
 | FormType | `public Type FormType { get; set; }` | Type of form definition class |
 | FilterValue | `public int? FilterValue { get; set; }` | Value (if not null) by which framework filters records |
 | ItemButtonClicked | `public EventCallback<ItemButtonClickedArgs> ItemButtonClicked { get; set; }` | Event that fired when User clicks a custom button |
-
 
 
 ## FormMasterDetailsComponent
