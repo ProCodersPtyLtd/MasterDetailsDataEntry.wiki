@@ -77,6 +77,28 @@ It returns `FormEntityTypeBuilder<TEntity>`, so many definitions can be chained 
 e.ContextButton("Edit", "EnrollmentEdit/{0}/{1}").ContextButton("Delete", "EnrollmentDelete/{0}/{1}");
 ```
 
+### DialogButton - method
+
+```C#
+public virtual FormEntityTypeBuilder<TEntity> DialogButton(ButtonActionTypes actionType, string buttonText = null, string hint = null, string actionLinkText = null)
+
+public virtual FormEntityTypeBuilder<TEntity> DialogButton(string actionLinkText, ButtonActionTypes actionType, string buttonText = null, string hint = null)
+```
+
+Allows to define a dialog button located at the bottom of UI component for List Forms (DataServiceBase) and Dynamic Edit forms (DynamicEditFormBase)
+
+This method accepts parameters:
+* `ButtonActionTypes actionType` - button action from enum (Submit, Add, Delete, Cancel, Close, Validate, Custom) 
+* `string buttonText` - string that is shown in the button component
+* `string hint` - string that is shown when mouse moved to the button component
+* `string actionLinkText` - navigation link with format parameters, for example: `"CustomerAddrEdit/{0}/{1}"`, where Parameter `{0}` is always PrimaryKey, parameters `{1}` and above - Filter Keys
+
+It returns `FormEntityTypeBuilder<TEntity>`, so many definitions can be chained in one line:
+
+```C#
+e.DialogButton(ButtonActionTypes.Cancel).DialogButton(ButtonActionTypes.Validate).DialogButton(ButtonActionTypes.Submit);
+```
+
 ### InlineButton - method (Inline Editing only)
 
 ```C#
