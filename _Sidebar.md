@@ -1,7 +1,7 @@
 Content:
 
 [1. Flat Forms documentation](https://github.com/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/1.-Platz.SqlForms-Flat-Forms-programming-reference)<br>
-[1.1 Installation]()
+[1.1 Installation]()<br>
 [1.2 Form Definition](https://github.com/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/1.1-Flat-Forms:-Form-Definition)<br>
 [1.2.1 Form interfaces IDataForm IDynamicEditForm]()<br>
 [1.2.2 DynamicEditFormBase<TContext>]()<br>
