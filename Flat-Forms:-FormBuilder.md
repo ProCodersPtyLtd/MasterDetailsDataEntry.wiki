@@ -81,7 +81,8 @@ e.ContextButton("Edit", "EnrollmentEdit/{0}/{1}").ContextButton("Delete", "Enrol
 
 ```C#
 public virtual FormEntityTypeBuilder<TEntity> DialogButton(ButtonActionTypes actionType, string buttonText = null, string hint = null, string actionLinkText = null)
-
+```
+```C#
 public virtual FormEntityTypeBuilder<TEntity> DialogButton(string actionLinkText, ButtonActionTypes actionType, string buttonText = null, string hint = null)
 ```
 
