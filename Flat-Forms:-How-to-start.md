@@ -41,5 +41,5 @@
 
 Self-contained Demo project can be found here [link](https://github.com/euklad/BlogCode/tree/main/DemoSqlForms-story6)
 
-### Prev Page: [Platz.SqlForms Flat Forms programming reference](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/1.-Platz.SqlForms-Flat-Forms-programming-reference)
+### Prev Page: [Platz.SqlForms Flat Forms programming reference](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Platz.SqlForms-Flat-Forms-programming-reference)
 ### Next Page: [Form Definition](https://github.com/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Flat-Forms:-Form-Definition)
