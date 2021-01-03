@@ -1,5 +1,7 @@
 Content:
 
+[Home](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki)
+
 1. [Flat Forms documentation](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Platz.SqlForms-Flat-Forms-programming-reference)<br>
 1.1 [How to start](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Flat-Forms:-How-to-start)<br>
 1.2 [Form Definition](https://github.com/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Flat-Forms:-Form-Definition)<br>
