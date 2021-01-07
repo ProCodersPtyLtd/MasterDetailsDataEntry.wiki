@@ -1,9 +1,10 @@
-Here: Simple explanation of Form definition process Define -> FormBuilder -> Entity -> Property
-
 # Idea
 Form Definition is a low-code approach to build dynamic user interface without usage of html, css and javascript.
+
 This low-code approach can be very useful for low budget projects or prototyping; it doesn't require extensive programming experience, and it can be used by citizen developers. However, projects with complex design and architecture can also benefit from dynamic SQL forms. 
+
 In a simple way to create UI edit form or list form developer needs to "define form" - peek Entity Framework (EF) entity and to specify how each entity property should be rendered: hidden or visible, what type of control, editable or read-only, required or optional, etc. and all database manipulations will be done by Platz.SqlForms framework behind the scene.
+
 For more complex scenarios developer can define validation logic, provide business rules, provide database queries by overriding default CRUD operations, and even use business objects instead of EF entities.
 
 # Definition
