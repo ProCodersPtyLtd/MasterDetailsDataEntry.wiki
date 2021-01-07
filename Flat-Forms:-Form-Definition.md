@@ -3,12 +3,12 @@ Form Definition is a low-code approach to build dynamic user interface without u
 
 This low-code approach can be very useful for low budget projects or prototyping; it doesn't require extensive programming experience, and it can be used by citizen developers. However, projects with complex design and architecture can also benefit from dynamic SQL forms. 
 
-In a simple way to create UI edit form or list form developer needs to "define form" - peek Entity Framework (EF) entity and to specify how each entity property should be rendered: hidden or visible, what type of control, editable or read-only, required or optional, etc. and all database manipulations will be done by Platz.SqlForms framework behind the scene.
+In a simple way to create UI edit form or list form developer needs to "define form" - peek Entity Framework (EF) entity and specify how each entity property should be rendered: hidden or visible, what type of control, editable or read-only, required or optional, etc. and all database manipulations will be done by Platz.SqlForms framework behind the scene.
 
 For more complex scenarios developer can define validation logic, provide business rules, provide database queries by overriding default CRUD operations, and even use business objects instead of EF entities.
 
 # Definition
-Typical form definition is very similar to a standard EF model definition (EF ModelBuilder, EntityTypeBuilder and PropertyBuilder) where for each entity property developer can supply chain of methods that describes property:
+Typical form definition is very similar to a standard EF model definition (EF ModelBuilder, EntityTypeBuilder and PropertyBuilder) where for each entity property developer can supply a chain of methods that describe the property:
 ```C#
             builder.Entity<Course>(e =>
             {
