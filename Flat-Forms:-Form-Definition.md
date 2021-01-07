@@ -19,7 +19,7 @@ Typical form definition is very similar to a standard EF model definition (EF Mo
                 e.Property(p => p.Credits).IsRequired();
             });
 ```
-Defining forms developer will be able to use Visual Studio intellisense, the code will be type-safe and most of the errors will be found during compile-time.
+Defining forms developer will be able to use Visual Studio intellisense, code will be type-safe and most of the errors will be found during compile-time.
 
 ### Prev Page: [Platz.SqlForms Flat Forms programming reference](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Platz.SqlForms-Flat-Forms-programming-reference)
 ### Next Page: [DynamicEditFormBase](/ProCodersPtyLtd/MasterDetailsDataEntry/wiki/Flat-Forms:-DynamicEditFormBase)
